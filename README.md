@@ -2,7 +2,7 @@
 
 A from-scratch MNIST digit classifier. No libraries, no frameworks — just C and math.
 
-## Two versions:
+## Three versions:
 
 ### nn.c — The Core Engine
 - 784→128→10 MLP with sigmoid + softmax
@@ -17,6 +17,12 @@ A from-scratch MNIST digit classifier. No libraries, no frameworks — just C an
 - **96.88% accuracy** in 10 epochs
 - ~500 lines of C
 
+### cnn.c — The CNN
+- 28×28 → 8×(5×5 conv + ReLU) → 2×2 max pool → softmax
+- Manual backpropagation through convolution, max-pool, and dense layers
+- Saves/loads `cnn_mnist.bin`
+- **95.00% accuracy** after 3 epochs on a 5k/1k MNIST subset
+
 ## Build & Run
 ```bash
 ./download_mnist.sh   # Get MNIST (53MB)
@@ -25,4 +31,7 @@ clang -O2 -o nn nn.c -lm
 
 clang -O2 -o nn_viz nn_viz.c -lm
 ./nn_viz
+
+clang -O2 -o cnn cnn.c -lm
+./cnn
 ```
